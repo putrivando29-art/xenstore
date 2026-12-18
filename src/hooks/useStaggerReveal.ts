@@ -25,8 +25,6 @@ export function useStaggerReveal(container: RefObject<HTMLElement | null>, key: 
           onEnter: (batch) =>
             gsap.to(batch, { autoAlpha: 1, [axis]: 0, duration: 0.55, ease: 'power3.out', stagger: 0.06, overwrite: true }),
         })
-        // Bila context di-revert sebelum kartu terlihat, pastikan tidak tersisa tersembunyi.
-        return () => gsap.set(targets, { clearProps: 'opacity,visibility,transform' })
         // Konten di atasnya (skeleton -> kartu) bisa mengubah tinggi halaman.
         ScrollTrigger.refresh()
       })
