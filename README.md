@@ -11,14 +11,14 @@ npm run build    # production build ke dist/
 npm run preview  # cek hasil build
 ```
 
-## Yang perlu diisi sebelum dipakai
+## Konfigurasi toko
 
 Buka `src/config/storeConfig.ts`:
 
 | Field | Isi |
 |---|---|
-| `whatsappNumber` | Nomor seller, format `628xxxxxxxxxx` tanpa `+`. Selama masih `628XXXXXXXXXX`, checkout menampilkan pesan "nomor belum diatur". |
-| `sellerName` | Nama seller yang tampil di header. Masih placeholder `Nama Seller`. |
+| `whatsappNumber` | Nomor seller, format `628xxxxxxxxxx` tanpa `+`. Nomor yang tidak valid membuat checkout menampilkan pesan "nomor belum diatur". |
+| `sellerName` | Nama seller. Bila sama dengan `storeName`, baris "by ..." di header tidak ditampilkan. |
 | `socials` | Opsional, link media sosial untuk footer. |
 
 Nomor WhatsApp juga bisa diisi lewat environment variable `VITE_WHATSAPP_NUMBER` di dashboard Vercel/Netlify, tanpa mengubah kode.

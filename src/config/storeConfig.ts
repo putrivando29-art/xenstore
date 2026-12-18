@@ -14,8 +14,8 @@ export const storeConfig = {
   description:
     'Toko gamepass dan item Roblox. Pilih produk, masukkan ke keranjang, lalu selesaikan pesanan langsung dengan seller lewat WhatsApp.',
 
-  // TODO: ganti dengan nama seller yang asli.
-  sellerName: 'Nama Seller',
+  /** Bila sama dengan storeName, baris "by ..." di header disembunyikan. */
+  sellerName: 'XEN STORE',
 
   logo: '/logo.svg',
 
@@ -26,7 +26,7 @@ export const storeConfig = {
    * Bisa juga diisi lewat environment variable VITE_WHATSAPP_NUMBER
    * (misalnya di dashboard Vercel/Netlify) tanpa mengubah file ini.
    */
-  whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '628XXXXXXXXXX',
+  whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '6282180120857',
 
   /** Batas kuantitas per produk yang tidak punya stok terbatas (gamepass). */
   maxQtyUnlimited: 10,

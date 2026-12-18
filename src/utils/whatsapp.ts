@@ -10,7 +10,9 @@ export function getWhatsappNumber(): string | null {
 }
 
 export function formatPhone(n: string): string {
-  return `+${n.slice(0, 2)} ${n.slice(2).replace(/(\d{3,4})(?=\d)/g, '$1 ')}`
+  const rest = n.slice(2)
+  const m = rest.match(/^(\d{3})(\d{4})(\d+)$/)
+  return `+${n.slice(0, 2)} ${m ? `${m[1]}-${m[2]}-${m[3]}` : rest}`
 }
 
 export function buildOrderMessage(lines: CartLine[]): string {

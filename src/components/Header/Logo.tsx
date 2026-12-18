@@ -12,7 +12,7 @@ export function Logo({ withSeller = false }: { withSeller?: boolean }) {
       />
       <span className="flex min-w-0 flex-col leading-none">
         <span className="font-display text-[17px] font-bold tracking-[0.02em] text-ink sm:text-lg">{storeConfig.storeName}</span>
-        {withSeller && (
+        {withSeller && storeConfig.sellerName !== storeConfig.storeName && (
           <span className="mt-1 truncate text-xs text-muted">
             by <span className="text-ink/80">{storeConfig.sellerName}</span>
           </span>
