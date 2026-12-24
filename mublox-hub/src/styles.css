@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+@import '@fontsource/chakra-petch/latin-500.css';
+@import '@fontsource/chakra-petch/latin-600.css';
+@import '@fontsource/chakra-petch/latin-700.css';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+
+@theme {
+  --color-canvas: #0a0b0d;
+  --color-canvas-2: #0d0f12;
+  --color-surface: #13161b;
+  --color-raised: #181c23;
+  --color-line: #232832;
+  --color-ink: #f3f4f6;
+  --color-muted: #9ca3af;
+  --color-lime: #a3e635;
+  --color-lime-hover: #b4ef4f;
+  --color-warn: #facc15;
+  --color-danger: #f87171;
+
+  --font-display: 'Chakra Petch', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html { background: var(--color-canvas); color: var(--color-ink); color-scheme: dark; }
+  body { font-family: var(--font-sans); min-height: 100dvh; overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 2px; }
+  [id] { scroll-margin-top: 80px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-[10px] px-5 font-display text-sm font-bold uppercase tracking-wide transition-colors disabled:opacity-50; }
+  .btn-primary { @apply bg-lime text-canvas hover:bg-lime-hover; }
+  .btn-ghost { @apply border border-line bg-surface text-ink hover:border-lime hover:text-lime; }
+  .btn-sm { @apply h-9 px-3 text-xs; }
+  .card { @apply rounded-2xl border border-line bg-surface; }
+  .input { @apply w-full rounded-[10px] border border-line bg-canvas-2 px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-lime focus:outline-none; }
+  .label { @apply mb-1.5 block font-display text-xs font-semibold uppercase tracking-wide text-muted; }
+  .chip { @apply rounded-lg border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:text-ink; }
+  .chip-on { @apply border-lime bg-lime text-canvas hover:text-canvas; }
+}
