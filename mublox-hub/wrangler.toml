@@ -5,6 +5,5 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "mublox-hub-db"
-# Ganti dengan database_id dari output "npx wrangler d1 create mublox-hub-db".
-# Nilai nol di bawah cukup untuk pengembangan lokal.
-database_id = "00000000-0000-0000-0000-000000000000"
+# ID database produksi. Bukan rahasia: akses tetap butuh login Cloudflare.
+database_id = "2e5f3b66-beb1-431c-b54e-c233dcbc60a4"

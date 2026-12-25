@@ -40,7 +40,7 @@ Panel admin ada di `/admin`. Untuk pengembangan dengan hot reload, biarkan `npm 
    npx wrangler d1 create mublox-hub-db
    ```
 
-2. Salin `database_id` dari output ke `wrangler.toml`.
+2. Salin `database_id` dari output ke `wrangler.toml` (ganti ID yang sudah ada bila memakai database lain).
 3. Buat tabel di database produksi:
 
    ```bash
