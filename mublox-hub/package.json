@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "npm run build && wrangler pages dev",
+    "build": "tsc -b && vite build && wrangler pages functions build --outdir .worker",
+    "preview": "npm run build && wrangler dev --port 8788",
     "db:local": "wrangler d1 execute mublox-hub-db --local --file=schema.sql && wrangler d1 execute mublox-hub-db --local --file=seed.sql",
     "db:remote": "wrangler d1 execute mublox-hub-db --remote --file=schema.sql",
     "db:seed:remote": "wrangler d1 execute mublox-hub-db --remote --file=seed.sql",
-    "deploy": "npm run build && wrangler pages deploy --branch main"
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",

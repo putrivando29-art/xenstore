@@ -1,15 +1,15 @@
 # MUBLOX HUB
 
 Katalog script dan executor Roblox dengan halaman unlock di balik ad-link.
-React + Vite + Tailwind CSS, Cloudflare Pages Functions, Cloudflare D1.
+React + Vite + Tailwind CSS, Cloudflare Workers, Cloudflare D1.
 
 ## Struktur
 
 ```
 mublox-hub/
   schema.sql, seed.sql     tabel D1 dan data contoh
-  wrangler.toml            konfigurasi Pages dan binding D1
-  functions/               API dan route /c/:code
+  wrangler.toml            konfigurasi Worker dan binding D1
+  functions/               API dan route /c/:code, dikompilasi ke .worker/ saat build
     api/items, go, unlock  endpoint publik
     api/admin              login, sesi, CRUD, pengaturan
     c/[code].ts            meta noindex dan cek referrer
@@ -31,36 +31,31 @@ npm run preview                  # build lalu jalankan di http://localhost:8788
 
 Panel admin ada di `/admin`. Untuk pengembangan dengan hot reload, biarkan `npm run preview` berjalan lalu jalankan `npm run dev` di terminal kedua.
 
-## Deploy ke Cloudflare Pages
+## Deploy ke Cloudflare Workers
 
-1. Login dan buat database:
+Lewat dashboard (Workers & Pages, Create application, From Git repository):
 
-   ```bash
-   npx wrangler login
-   npx wrangler d1 create mublox-hub-db
-   ```
+| Kolom | Isi |
+|---|---|
+| Worker name | `mublox-hub` (harus sama dengan `name` di `wrangler.toml`) |
+| Production branch | `main` |
+| Root directory / Path | `mublox-hub` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
 
-2. Salin `database_id` dari output ke `wrangler.toml` (ganti ID yang sudah ada bila memakai database lain).
-3. Buat tabel di database produksi:
+1. Buat database D1 `mublox-hub-db`, jalankan isi `schema.sql` di tab Console, dan pastikan `database_id` di `wrangler.toml` sesuai.
+2. Di Worker, buka Settings, Variables and Secrets, lalu tambah Secret `ADMIN_PASSWORD` (dan opsional `SESSION_SECRET`).
 
-   ```bash
-   npm run db:remote
-   ```
+Lewat terminal:
 
-   Opsional, isi data contoh: `npm run db:seed:remote`. Unlock code data contoh tertulis di repo ini, jadi hapus item contoh sebelum situs dibuka untuk umum.
+```bash
+npx wrangler login
+npm run db:remote
+npm run deploy
+npx wrangler secret put ADMIN_PASSWORD
+```
 
-4. Buat project, atur password admin, lalu deploy:
-
-   ```bash
-   npx wrangler pages project create mublox-hub --production-branch main
-   npx wrangler pages secret put ADMIN_PASSWORD --project-name mublox-hub
-   npx wrangler pages secret put SESSION_SECRET --project-name mublox-hub
-   npm run deploy
-   ```
-
-`ADMIN_PASSWORD` juga bisa diatur di dashboard: Workers & Pages, pilih project, Settings, Variables and Secrets, tipe Secret. Deploy ulang setelah mengubahnya.
-
-Bila memakai integrasi Git, isi: Root directory `mublox-hub`, Build command `npm run build`, Output directory `dist`.
+`seed.sql` hanya data contoh. Unlock code-nya tertulis di repo ini, jadi jangan dipakai di situs publik.
 
 ## Alur ad-link
 
@@ -83,5 +78,5 @@ Bila memakai integrasi Git, isi: Root directory `mublox-hub`, Build command `npm
 
 ## Referensi
 
-- [Pages Functions: konfigurasi Wrangler](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
-- [Pages Functions: bindings](https://developers.cloudflare.com/pages/functions/bindings/)
+- [Migrasi dari Pages ke Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/)
+- [Batas dan harga Workers](https://developers.cloudflare.com/workers/platform/pricing/)
