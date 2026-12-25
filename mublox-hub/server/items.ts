@@ -1,5 +1,6 @@
 import type { AdminItem, ItemInput, PublicItem } from '../shared/types'
 import { ITEM_STATUSES, slugify } from '../shared/types'
+import { IMAGE_PATH } from './images'
 
 /**
  * Daftar kolom eksplisit untuk endpoint publik. Jangan pakai SELECT * di sana:
@@ -70,6 +71,7 @@ export function parseItemInput(body: unknown): { data: ItemInput } | { error: st
 
   const urls = { thumbnail_url: str('thumbnail_url', 2000), download_url: str('download_url', 2000), ad_link_url: str('ad_link_url', 2000) }
   for (const [key, value] of Object.entries(urls)) {
+    if (key === 'thumbnail_url' && IMAGE_PATH.test(value)) continue
     if (value && !isHttpUrl(value)) return { error: `${key} harus diawali http:// atau https://` }
   }
 

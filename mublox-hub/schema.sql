@@ -43,3 +43,11 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   count INTEGER NOT NULL,
   reset_at INTEGER NOT NULL
 );
+
+/* Foto thumbnail yang diunggah dari panel admin. Dibuat otomatis saat upload pertama. */
+CREATE TABLE IF NOT EXISTS images (
+  id TEXT PRIMARY KEY,
+  mime TEXT NOT NULL,
+  data BLOB NOT NULL,
+  created_at INTEGER NOT NULL DEFAULT (strftime('%s', 'now'))
+);

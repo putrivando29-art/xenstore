@@ -9,10 +9,11 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+  const raw = body instanceof Blob
   const res = await fetch(path, {
     method,
-    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: body === undefined || raw ? undefined : { 'Content-Type': 'application/json' },
+    body: raw ? body : body === undefined ? undefined : JSON.stringify(body),
     credentials: 'same-origin',
   })
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>

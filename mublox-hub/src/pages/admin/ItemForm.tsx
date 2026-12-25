@@ -1,10 +1,11 @@
 import { ArrowLeft, Copy, RefreshCw } from 'lucide-react'
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { ITEM_STATUSES, PLATFORMS, slugify, type AdminItem, type ItemInput } from '../../../shared/types'
-import { Thumbnail } from '../../components/ui'
 import { api } from '../../lib/api'
 import { copyText } from '../../lib/format'
+import { shrinkImage } from '../../lib/image'
 import { useToast } from '../../lib/toast'
+import ThumbnailPicker from './ThumbnailPicker'
 import { unlockUrl } from './unlockUrl'
 
 const EMPTY: ItemInput = {
@@ -27,6 +28,18 @@ export default function ItemForm({ initial, onBack, onSaved, onError }: Props) {
   const [slugTouched, setSlugTouched] = useState(Boolean(initial))
   const [code, setCode] = useState(initial?.unlock_code ?? '')
   const [busy, setBusy] = useState(false)
+  // Foto baru diunggah saat Simpan, supaya foto yang batal dipakai tidak tersimpan.
+  const [photo, setPhoto] = useState<{ blob: Blob; preview: string } | null>(null)
+  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo.preview) }, [photo])
+
+  const pickPhoto = async (file: File) => {
+    try {
+      const blob = await shrinkImage(file)
+      setPhoto({ blob, preview: URL.createObjectURL(blob) })
+    } catch (err) {
+      onError(err)
+    }
+  }
 
   const set = <K extends keyof ItemInput>(key: K, value: ItemInput[K]) => setForm((f) => ({ ...f, [key]: value }))
   const isScript = form.type === 'script'
@@ -36,7 +49,13 @@ export default function ItemForm({ initial, onBack, onSaved, onError }: Props) {
     e.preventDefault()
     setBusy(true)
     try {
-      const body = { ...form, tags: tagText.split(',').map((t) => t.trim()).filter(Boolean) }
+      let thumbnail_url = form.thumbnail_url
+      if (photo) {
+        thumbnail_url = (await api<{ url: string }>('/api/admin/images', 'POST', photo.blob)).url
+        set('thumbnail_url', thumbnail_url)
+        setPhoto(null)
+      }
+      const body = { ...form, thumbnail_url, tags: tagText.split(',').map((t) => t.trim()).filter(Boolean) }
       const { item } = initial
         ? await api<{ item: AdminItem }>(`/api/admin/items/${initial.id}`, 'PUT', body)
         : await api<{ item: AdminItem }>('/api/admin/items', 'POST', body)
@@ -90,6 +109,7 @@ export default function ItemForm({ initial, onBack, onSaved, onError }: Props) {
         </Field>
         <Field label="Slug URL">
           <input className="input" maxLength={80} value={form.slug} onChange={(e) => { setSlugTouched(true); set('slug', e.target.value) }} onBlur={() => set('slug', slugify(form.slug || form.title))} />
+          <span className="mt-1.5 block break-all text-xs text-muted">Alamat halaman: /item/{form.slug || 'terisi-otomatis-dari-judul'}</span>
         </Field>
 
         {isScript ? (
@@ -115,17 +135,11 @@ export default function ItemForm({ initial, onBack, onSaved, onError }: Props) {
         <Field label="Versi (opsional)">
           <input className="input" maxLength={40} placeholder="v1.0" value={form.version} onChange={(e) => set('version', e.target.value)} />
         </Field>
-        <Field label="Tags (pisahkan dengan koma)">
+        <Field label="Tags (pisahkan dengan koma)" wide>
           <input className="input" placeholder="Keyless, Free" value={tagText} onChange={(e) => setTagText(e.target.value)} />
         </Field>
-        <Field label="Thumbnail URL">
-          <input className="input" type="url" placeholder="https://" value={form.thumbnail_url} onChange={(e) => set('thumbnail_url', e.target.value)} />
-        </Field>
-        {form.thumbnail_url && (
-          <div className="overflow-hidden rounded-xl border border-line sm:col-span-2 sm:max-w-sm">
-            <Thumbnail src={form.thumbnail_url} alt="Pratinjau thumbnail" />
-          </div>
-        )}
+        <ThumbnailPicker src={photo?.preview ?? form.thumbnail_url} onPick={pickPhoto}
+          onRemove={() => { setPhoto(null); set('thumbnail_url', '') }} />
         <Field label="Deskripsi & fitur (## judul, - daftar, **tebal**)" wide>
           <textarea className="input" rows={7} value={form.description} onChange={(e) => set('description', e.target.value)} />
         </Field>
