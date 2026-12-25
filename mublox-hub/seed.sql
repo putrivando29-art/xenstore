@@ -1,5 +1,5 @@
--- DATA CONTOH untuk pengujian. Bukan script atau executor asli.
--- Hapus lewat panel admin sebelum situs dipakai publik.
+/* DATA CONTOH untuk pengujian. Bukan script atau executor asli. */
+/* Hapus lewat panel admin sebelum situs dipakai publik. */
 INSERT OR IGNORE INTO items
   (type, title, slug, game_or_platform, version, status, tags_json, description, notes, script_content, download_url, install_notes, unlock_code, is_published)
 VALUES

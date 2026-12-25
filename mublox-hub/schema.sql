@@ -37,7 +37,7 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
   ('require_ad_referrer', '0'),
   ('allowed_referrers', 'linkvertise.com, lootlabs.gg, loot-link.com, work.ink, rekonise.com');
 
--- Pembatas percobaan login admin per alamat IP.
+/* Pembatas percobaan login admin per alamat IP. */
 CREATE TABLE IF NOT EXISTS login_attempts (
   ip TEXT PRIMARY KEY,
   count INTEGER NOT NULL,
